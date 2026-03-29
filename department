@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2050 未來影響力導航 | 超高齡社會共好藍圖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #f8fafc; /* slate-50 */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.05), transparent 25%);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-text {
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5), 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+        .nav-modal-enter {
+            animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .job-tag {
+            transition: all 0.3s ease;
+        }
+        .job-tag.active {
+            background-color: rgba(245, 158, 11, 0.9); /* amber-500 */
+            color: #1e293b; /* slate-800 */
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+            transform: scale(1.05);
+        }
+        .job-detail-enter {
+            animation: slideDown 0.3s ease forwards;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="pt-12 pb-8 px-6 text-center z-10 relative">
+        <div class="inline-block mb-2 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-sm font-bold tracking-widest">
+            FUTURE IMPACT NAVIGATOR
+        </div>
+        <h1 class="text-4xl md:text-6xl font-black mb-4 neon-text tracking-wider">2050 未來影響力導航</h1>
+        <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+            當台灣邁入超高齡社會，你的專業將如何為世界帶來溫暖與改變？<br class="hidden md:block">
+            點擊學群，解鎖你的未來影響力，看看現在該如何準備！
+        </p>
+    </header>
+
+    <!-- Filters -->
+    <div class="flex justify-center flex-wrap gap-3 px-4 mb-10 z-10 relative">
+        <button onclick="filterCards('all')" class="filter-btn active px-6 py-2 rounded-full font-bold bg-indigo-600 text-white hover:bg-indigo-500 transition-colors shadow-[0_0_15px_rgba(79,70,229,0.5)] border border-indigo-400" data-filter="all">全部學群</button>
+        <button onclick="filterCards('social')" class="filter-btn px-6 py-2 rounded-full font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors border border-slate-600" data-filter="social">人文社會組</button>
+        <button onclick="filterCards('nature')" class="filter-btn px-6 py-2 rounded-full font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors border border-slate-600" data-filter="nature">自然理工組</button>
+        <button onclick="filterCards('art')" class="filter-btn px-6 py-2 rounded-full font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors border border-slate-600" data-filter="art">藝術與休閒</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <main class="max-w-7xl mx-auto px-6 pb-20 z-10 relative">
+        <div id="cards-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <!-- Cards will be injected here by JS -->
+        </div>
+    </main>
+
+    <!-- Modal (The Navigator Detail) -->
+    <div id="modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div id="modal-content" class="relative w-full max-w-2xl mx-4 glass-card rounded-2xl border border-cyan-500/30 shadow-[0_0_40px_rgba(6,182,212,0.15)] overflow-hidden flex flex-col max-h-[90vh]">
+            
+            <!-- Modal Header -->
+            <div id="modal-header" class="p-6 md:p-8 flex items-center gap-4 bg-gradient-to-r border-b border-white/5 relative shrink-0">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-800/50 rounded-full p-2 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+                <div id="modal-emoji" class="text-5xl md:text-6xl drop-shadow-lg">🧭</div>
+                <div>
+                    <div id="modal-type" class="text-sm font-bold tracking-widest text-cyan-400 mb-1">自然理工組</div>
+                    <h2 id="modal-title" class="text-2xl md:text-3xl font-black text-white">資訊學群</h2>
+                </div>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 md:p-8 overflow-y-auto hide-scrollbar flex-1 bg-slate-900/50">
+                
+                <!-- Section: Pain Point -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-rose-400 bg-rose-400/10 p-2 rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        </span>
+                        <h3 class="text-xl font-bold text-rose-300">2050 社會挑戰 (同理痛點)</h3>
+                    </div>
+                    <div id="modal-pain" class="text-slate-300 leading-relaxed pl-12"></div>
+                </div>
+
+                <!-- Section: Future Jobs (Interactive) -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-amber-400 bg-amber-400/10 p-2 rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        </span>
+                        <h3 class="text-xl font-bold text-amber-300">2050 未來領航職業 <span class="text-sm font-normal text-slate-400 ml-2">(點擊查看大學如何準備 👇)</span></h3>
+                    </div>
+                    
+                    <!-- Job Tags -->
+                    <div class="pl-12 flex flex-wrap gap-2 mb-4" id="modal-jobs">
+                        <!-- Job tags injected here -->
+                    </div>
+
+                    <!-- Job Detail Card -->
+                    <div id="job-detail-card" class="ml-12 p-5 bg-slate-800/80 border border-amber-500/30 rounded-xl hidden relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-amber-500"></div>
+                        <h4 id="job-detail-title" class="text-lg font-bold text-amber-400 mb-3">職業名稱</h4>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h5 class="text-sm font-bold text-indigo-300 flex items-center gap-1 mb-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                    這份工作在做什麼？
+                                </h5>
+                                <p id="job-detail-desc" class="text-slate-300 text-sm leading-relaxed"></p>
+                            </div>
+                            
+                            <div class="bg-indigo-900/20 p-3 rounded-lg border border-indigo-500/20">
+                                <h5 class="text-sm font-bold text-emerald-400 flex items-center gap-1 mb-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                                    大學不白費！現在可以培養的能力：
+                                </h5>
+                                <p id="job-detail-skills" class="text-slate-200 text-sm leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Opportunity / Mission -->
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-emerald-400 bg-emerald-400/10 p-2 rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        </span>
+                        <h3 class="text-xl font-bold text-emerald-300">2050 創新解方與共好價值</h3>
+                    </div>
+                    <div id="modal-opp" class="text-slate-200 leading-relaxed pl-12 space-y-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decorative background elements -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[20%] left-[10%] w-64 h-64 bg-cyan-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-[20%] right-[10%] w-80 h-80 bg-purple-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <script>
+        const groupsData = [
+            // --- 自然理工組 ---
+            {
+                id: 'info', name: '資訊學群', category: 'nature', typeLabel: '自然理工組', emoji: '💻',
+                pain: '科技發展越來越快，但許多長者因感官退化或不熟悉介面，被排擠在數位世界之外，產生深深的「數位孤立感」，甚至容易成為網路詐騙的受害者。',
+                jobs: [
+                    {
+                        title: '高齡數位介面翻譯師',
+                        desc: '將複雜的科技邏輯轉化為直覺、無痛的介面（例如語音或腦波控制），讓長輩不需學習就能享受科技帶來的便利。',
+                        skills: '除了精進【程式語言】與【前端開發】，強烈建議選修【認知心理學】與【人機互動設計 (HCI)】，培養對人類行為的細膩觀察力。'
+                    },
+                    {
+                        title: 'AI 陪伴人格架構師',
+                        desc: '設計 AI 系統的性格、情緒反應與同理心演算法，確保虛擬陪伴者能給予長輩真實且溫暖的情感支持。',
+                        skills: '不要只懂寫 Code！你需要跨領域修習【自然語言處理 (NLP)】、【諮商心理學】甚至【文學敘事】，才能寫出「有溫度」的對話邏輯。'
+                    },
+                    {
+                        title: '長者資訊防禦安全官',
+                        desc: '專門針對高齡者的詐騙手法，建立具備主動攔截與行為預警機制的 AI 數位防護網。',
+                        skills: '專注於【資訊安全】與【大數據分析】，同時培養【犯罪心理學】知識，了解駭客與詐騙集團如何利用人性的弱點。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>零障礙數位橋樑：</strong> 開發「零學習成本」系統，讓長輩重新掌握與世界連結的能力。',
+                    '<strong>打造有溫度的 AI 陪伴：</strong> 設計具備同理心與情感辨識的 AI，排解長輩孤獨並溫柔提醒用藥。'
+                ]
+            },
+            {
+                id: 'engineer', name: '工程學群', category: 'nature', typeLabel: '自然理工組', emoji: '⚙️',
+                pain: '隨著年紀增長，長輩面臨行動能力衰退，導致容易跌倒受傷。社會勞動力短缺，使得家庭照顧者往往需要耗費極大體力進行日常照護，身心俱疲。',
+                jobs: [
+                    {
+                        title: '日常動力外骨骼技師',
+                        desc: '客製化與維修如同衣物般輕薄的動力外骨骼，幫助失去肌力的長者重新站立行走，找回自主尊嚴。',
+                        skills: '扎實的【機電整合】與【材料力學】是基礎，大學期間可參與【人體工學】與【3D列印技術】專案，學會把機械做「輕」做「軟」。'
+                    },
+                    {
+                        title: '居家溫柔機器人工程師',
+                        desc: '研發能輕柔協助洗澡、如廁或安全搬運的照護機器人，確保機械動作符合居家安全與長者心理舒適度。',
+                        skills: '專攻【機器人學 (Robotics)】與【感測器應用】。建議多參與服務學習，實地觀察長照機構，培養對「脆弱人體」的【工程同理心】。'
+                    },
+                    {
+                        title: '無障礙生活輔具研發師',
+                        desc: '設計結合美學與實用性的輔具，讓拐杖、輪椅或防跌地墊不再像冰冷的醫療器材，而是時尚的生活配件。',
+                        skills: '結合【工程設計】與【工業設計】。你需要具備將生硬機構轉化為美感的【美學素養】，並懂得傾聽使用者的痛點。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>賦予行動自由的生醫機電：</strong> 研發輕薄的動力外骨骼，幫助長輩找回獨立行走的尊嚴。',
+                    '<strong>分擔照護重擔的溫柔科技：</strong> 開發能輕柔協助日常照護的機器人，大幅減輕家庭照顧者的體力負擔。'
+                ]
+            },
+            {
+                id: 'science', name: '數理化學群', category: 'nature', typeLabel: '自然理工組', emoji: '🔬',
+                pain: '面對百歲人生的極端長壽，現有的醫療數據分析模型、材料科學與社會資源分配系統皆面臨失效，我們迫切需要新的科學基礎來支撐長壽社會。',
+                jobs: [
+                    {
+                        title: '百歲社會精算分析師',
+                        desc: '運用大數據與數學模型，重新計算超高齡社會的退休金、長照保險與醫療資源的永續分配機制。',
+                        skills: '精通【統計學】、【微積分】與【演算法】。在大學應跨修【經濟學】或【社會學基礎】，讓你的數字能真正解決社會問題。'
+                    },
+                    {
+                        title: '抗衰老親膚材料研發員',
+                        desc: '開發專為脆弱高齡肌膚設計的人造皮膚、透氣感測貼片，或是與人體高度相容的人造關節材料。',
+                        skills: '深耕【高分子化學】與【材料科學】。建議選修【生理學】或【生醫工程導論】，了解化學材料在人體上的實際反應。'
+                    },
+                    {
+                        title: '醫療數據倫理專家',
+                        desc: '在利用量子電腦分析龐大長者健康數據時，確保演算法沒有年齡歧視，且嚴格保護個人隱私。',
+                        skills: '具備【資料科學】與【數學建模】能力外，極度需要修習【哲學（科技倫理學）】及【法規常識】，成為科技發展的煞車皮。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>提升生活品質的先端材料：</strong> 研發與人體高度相容、不會產生排斥的人造關節與親膚感測器。',
+                    '<strong>守護百歲社會的數據預測：</strong> 運用量子計算精準預測疾病趨勢並優化醫療資源分配。'
+                ]
+            },
+            {
+                id: 'medical', name: '醫藥衛生學群', category: 'nature', typeLabel: '自然理工組', emoji: '🏥',
+                pain: '傳統醫療體系負荷過重，醫護人員嚴重過勞。慢性病、失智症讓長輩頻繁進出醫院，不僅生活品質低落，也耗盡家庭心力。',
+                jobs: [
+                    {
+                        title: '遠距精準醫療導航員',
+                        desc: '透過雲端連線，協助偏鄉或居家長者操作遠距檢測設備，並作為醫師與病患間的專業數據解讀橋樑。',
+                        skills: '除了紮實的【醫學/護理基礎】，你必須培養對【醫療物聯網設備】的熟悉度，以及極具耐心的【醫病溝通技巧】。'
+                    },
+                    {
+                        title: '基因逆齡健康照護師',
+                        desc: '不再只治病！根據個人的基因檢測結果，規劃專屬的飲食、運動與細胞修復療程，致力於「治未病」。',
+                        skills: '跨足【基因體學】、【臨床醫學】與【營養學】。大學期間多接觸「預防醫學」領域，培養整體的健康管理思維。'
+                    },
+                    {
+                        title: '居家安寧療護設計師',
+                        desc: '結合專業醫療與環境規劃，讓生命走到末期的長者，能在最熟悉的家中無痛、舒適且有尊嚴地善終。',
+                        skills: '專業的【疼痛控制】與【安寧療護】技術，同時需要強大的【心理素質】與【悲傷輔導】能力，陪伴家屬走過低谷。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>從「治病」到「治未病」的健康守護：</strong> 推動個人化預防醫學，致力於延長長者的「健康餘命」。',
+                    '<strong>無邊界的醫療關懷：</strong> 透過遠距醫療與穿戴裝置，讓長輩在家就能感受專業團隊的全天候守護。'
+                ]
+            },
+            {
+                id: 'life', name: '生命科學學群', category: 'nature', typeLabel: '自然理工組', emoji: '🧬',
+                pain: '人類雖然活得久，但阿茲海默症、帕金森氏症及各種細胞老化導致的疾病，讓許多長者在生命的最後幾年失去了自我意識與尊嚴。',
+                jobs: [
+                    {
+                        title: '神經突觸修復工程師',
+                        desc: '專注於大腦老化機制，研發能修復受損神經元、改善記憶力的靶向藥物或細胞療法，對抗失智症。',
+                        skills: '深耕【神經生物學】與【分子生物學】。必須具備極強的【實驗室研究耐心】與閱讀國際頂尖文獻的外語能力。'
+                    },
+                    {
+                        title: '3D 列印器官培育師',
+                        desc: '利用幹細胞與生物墨水，為器官衰竭的高齡病患「列印」出具備活性的備用器官或組織，解決捐贈短缺。',
+                        skills: '精通【細胞培養技術】與【組織工程】。建議跨域學習一點【3D繪圖與機電整合】，了解生物列印機的運作原理。'
+                    },
+                    {
+                        title: '老化逆轉機制研究員',
+                        desc: '從基因端或細胞端尋找延緩、甚至逆轉老化的關鍵開關，讓人類的老化過程變得平緩而非斷崖式衰退。',
+                        skills: '掌握【基因編輯技術 (如CRISPR)】與【生物資訊分析】。要習慣與龐大的數據為伍，並具備【嚴謹的科學批判思維】。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>修復生命尊嚴的再生醫學：</strong> 利用幹細胞與組織工程，致力修復衰竭的器官，找回活力。',
+                    '<strong>守護記憶的神經科學：</strong> 開發能修復突觸、改善記憶力的療法，從根本幫助長者留住回憶。'
+                ]
+            },
+            {
+                id: 'bio', name: '生物資源學群', category: 'nature', typeLabel: '自然理工組', emoji: '🌱',
+                pain: '高齡者消化與牙齒功能退化，傳統食物難以吞嚥且無法滿足精準的營養需求。同時氣候變遷導致糧食危機，最容易影響體弱的高齡族群。',
+                jobs: [
+                    {
+                        title: '高齡機能食品設計師',
+                        desc: '利用生技改變食物質地（如：入口即化但保留肉的形狀），並添加抗肌少症的營養素，讓長輩吃得安全又開心。',
+                        skills: '必修【食品化學】與【營養學】。大學時可多參與【感官品評】實作，培養味覺敏銳度與對「美味」的堅持。'
+                    },
+                    {
+                        title: '氣候韌性療癒農業師',
+                        desc: '打造不怕極端氣候的自動化溫室，並結合園藝治療，讓長者在無體力負擔下享受種植樂趣與收成。',
+                        skills: '結合【農藝學】、【智慧農業(IoT感測)】與【園藝治療】。你既要懂植物，也要懂得如何用植物來療癒人心。'
+                    },
+                    {
+                        title: '超級農作物育種專家',
+                        desc: '培育出不僅抗旱抗蟲，且天然富含特定抗老維生素的新品種蔬果，從源頭解決高齡社會的營養危機。',
+                        skills: '深耕【植物生理學】與【傳統/分子育種技術】。需要極大的【毅力與長時間投入】，因為育種往往需要數年才能看到成果。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>吃得開心又健康的機能飲食：</strong> 開發容易吞嚥且富含抗老成分的農作物，重拾享受美食的快樂。',
+                    '<strong>療癒身心的智慧共融農業：</strong> 推廣園藝治療，讓長輩在無體力負擔的情況下享受農作樂趣。'
+                ]
+            },
+            {
+                id: 'earth', name: '地球環境學群', category: 'nature', typeLabel: '自然理工組', emoji: '🌍',
+                pain: '極端氣候（如極端高溫、暴雨）成為常態，而行動不便、體溫調節能力下降的高齡者，在環境災難中是最脆弱、最難以自保的族群。',
+                jobs: [
+                    {
+                        title: '氣候災難高齡避險規劃師',
+                        desc: '利用地理資訊預測災難熱點，專門為獨居或行動不便的長者，設計安全的預防性撤離路線與應變機制。',
+                        skills: '精通【地理資訊系統 (GIS)】與【氣候數據分析】。更需要培養【跨部門溝通能力】，因為你需要跟政府、社工與當地居民協調。'
+                    },
+                    {
+                        title: '微氣候宜居環境監控員',
+                        desc: '監測高齡社區內的風向、濕度與熱島效應，透過環境工程手段，確保戶外空間隨時保持在適合長者散步的微氣候。',
+                        skills: '掌握【大氣科學】與【環境監測技術】。大學時可學習【程式語言(Python)】處理龐大氣象數據，將抽象數據轉化為具體改善方案。'
+                    },
+                    {
+                        title: '社區防災永續顧問',
+                        desc: '協助老舊社區建立結合太陽能儲能、雨水回收的微型電網，確保即使遭遇天災，長者的維生設備也不會斷電。',
+                        skills: '結合【地球科學】與【再生能源知識】。你必須具備將複雜的科學名詞轉化為阿公阿嬤聽得懂的【科普表達能力】。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>打造抵禦氣候挑戰的安全港：</strong> 為長者打造具備極端氣候防禦力、確保不斷電的社區維生系統。',
+                    '<strong>守護弱勢的精準防災預警：</strong> 量身制定客製化的氣候災害撤離路線，確保沒有人被遺落。'
+                ]
+            },
+            {
+                id: 'arch', name: '建築設計學群', category: 'nature', typeLabel: '自然理工組', emoji: '🏢',
+                pain: '現有的城市基礎建設與住宅空間充滿了對長者不友善的「物理障礙」（如沒有電梯的公寓、狹窄走道），讓許多長者形同被困在自己家中。',
+                jobs: [
+                    {
+                        title: '全齡共融空間建築師',
+                        desc: '從都市計畫到單棟建築，徹底消除高低差，並設計出能讓年輕人與長者自然相遇、互動的「青銀共居」空間。',
+                        skills: '除了磨練【建築設計】與【製圖軟體】，請務必選修【環境心理學】與【高齡社會學】，空間設計的重點永遠是「裡面住的人」。'
+                    },
+                    {
+                        title: '智慧長照住宅感測設計師',
+                        desc: '將防跌倒雷達、生命徵象監測設備完美且無痕地融入室內裝潢，讓長輩不用穿戴設備也能受到全天候保護。',
+                        skills: '結合【室內設計】與【智慧家庭 (Smart Home) 概念】。你需要培養【跨域整合思維】，學會和軟硬體工程師溝通合作。'
+                    },
+                    {
+                        title: '通用設計生活顧問',
+                        desc: '走入高齡家庭，評估生活動線，提供防滑、扶手、無障礙衛浴等客製化的居家改造方案。',
+                        skills: '熟稔【空間規劃】與【人體工學】。這份工作極度依賴【同理傾聽】與【溝通談判力】，因為你需要說服節儉的長輩願意花錢改造。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>打破世代隔閡的全齡通用設計：</strong> 消除物理障礙，設計適合跨世代自然交流的共居微型社區。',
+                    '<strong>會呼吸且懂照顧的智慧住宅：</strong> 結合溫和感測科技，建築物本身能感知跌倒並自動調整照明。'
+                ]
+            },
+
+            // --- 人文社會組 ---
+            {
+                id: 'psychology', name: '社會心理學群', category: 'social', typeLabel: '人文社會組', emoji: '🤝',
+                pain: '「孤獨死」與老年憂鬱成為嚴重社會問題。同時，長期的家庭照顧者面臨極大的心理壓力與崩潰危機，急需心理支持。',
+                jobs: [
+                    {
+                        title: '生命意義回顧引導師',
+                        desc: '透過專業深度訪談與引導，幫助長者梳理一生的起伏，肯定自我價值，並陪伴他們安然面對對死亡的焦慮。',
+                        skills: '深耕【諮商理論】與【臨床心理學】。大學期間必須鍛鍊【極致的傾聽能力】、【敘事治療技巧】以及處理負面情緒的強大心理韌性。'
+                    },
+                    {
+                        title: '跨世代青銀共創橋樑師',
+                        desc: '在社區中策劃活動或建立機制，打破世代偏見，讓擁有豐富經驗的長者與充滿創意的年輕人能合作解決問題。',
+                        skills: '結合【社會學分析】與【活動企劃力】。這需要極佳的【衝突管理與協調能力】，能靈活切換年輕人與長輩的溝通語言。'
+                    },
+                    {
+                        title: '家庭照護者心理療癒師',
+                        desc: '這是一份專為「照顧者」設立的工作。提供情緒出口、喘息支持與家族治療，避免「照顧殺人」等長照悲劇。',
+                        skills: '專攻【家族治療】與【壓力管理】。你必須培養【敏銳的系統性思考】，看出家庭結構中不健康的共生關係並給予介入。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>陪伴找回生命價值的心理療癒：</strong> 協助長者梳理一生肯定自我價值，並消弭對死亡的恐懼。',
+                    '<strong>接住照顧者的社會支持網絡：</strong> 建立強大的喘息服務系統，承接住家庭照顧者的情緒壓力。'
+                ]
+            },
+            {
+                id: 'law', name: '法政學群', category: 'social', typeLabel: '人文社會組', emoji: '⚖️',
+                pain: '失智人口增加導致高齡詐騙、財產侵占頻傳。現有法規也缺乏對「超高齡勞動力」及「尊嚴善終」的完善保障。',
+                jobs: [
+                    {
+                        title: '數位遺產與高齡信託律師',
+                        desc: '專門處理虛擬資產傳承、生前預立遺囑，以及設立防詐騙安養信託，確保長輩失智後財產與意願仍受保護。',
+                        skills: '除了精通【民法】與【信託法】，建議主動了解【區塊鏈與數位資產】的法律見解，並培養能把法條講得白話的【溝通轉譯力】。'
+                    },
+                    {
+                        title: '超高齡勞動權益倡議家',
+                        desc: '針對 70 歲以上仍想工作的人，推動消除年齡歧視、制定彈性工時與專屬職災保護的勞動新法規。',
+                        skills: '紮實的【勞動法】與【政策分析】基礎。大學時可參與學生會或NGO，實戰演練【公共倡議】、【遊說】與【議題行銷】能力。'
+                    },
+                    {
+                        title: '尊嚴善終法案推動者',
+                        desc: '在法律與道德的交界處，推動更完善的病人自主權利法或安寧緩和醫療法案，保障每個人優雅老去的權利。',
+                        skills: '專注於【憲法人權】與【醫療法】。強烈建議選修【生命倫理學】，培養能在感性生命議題中保持理性邏輯的論辯能力。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>守護長輩財產與意志的法律盾牌：</strong> 推廣財產信託與意定監護制度，嚴密保護資產與醫療意願。',
+                    '<strong>倡議友善長者的政策與人權：</strong> 為高齡就業者爭取彈性平等的勞動法規，保障優雅老去與善終權利。'
+                ]
+            },
+            {
+                id: 'manage', name: '管理學群', category: 'social', typeLabel: '人文社會組', emoji: '📊',
+                pain: '企業面臨人才斷層與勞動力老化的挑戰。同時，社會對「老」的刻板印象，讓許多仍有活力的長者退休後失去舞台與社會連結。',
+                jobs: [
+                    {
+                        title: '跨世代人才活化經理',
+                        desc: '打造「高齡智庫媒合平台」，將退休企業高管或專業技師的經驗，重新包裝媒合給新創公司，實現退而不休。',
+                        skills: '必備【人力資源管理】與【組織行為學】。在大學多參與跨系所專案，培養【伯樂般的識人眼光】與【高階談判技巧】。'
+                    },
+                    {
+                        title: '銀髮尊嚴服務體驗長 (CXO)',
+                        desc: '檢視並改造企業所有的服務流程（如銀行開戶、餐廳點餐），確保對長者完全友善，不會讓他們感到被時代拋棄的挫折。',
+                        skills: '精通【服務科學】與【設計思考(Design Thinking)】。你需要極強的【同理心洞察力】，能從長者的微小皺眉中發現服務痛點。'
+                    },
+                    {
+                        title: '退休社會影響力策劃師',
+                        desc: '協助有資金與資源的高齡者，將財富投資於社會企業或慈善信託，讓他們的晚年生活充滿回饋社會的意義感。',
+                        skills: '結合【專案管理】與【社會創新】思維。懂一點【財務報表分析】，並具備能向長輩提案畫大餅的【商業簡報魅力】。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>實現「退而不休」的智庫平台：</strong> 將退休專業人士的寶貴經驗媒合給青年，延續社會價值。',
+                    '<strong>以尊嚴為核心的服務創新設計：</strong> 開發注重長輩自尊與自我實現的高品質服務體驗。'
+                ]
+            },
+            {
+                id: 'finance', name: '財經學群', category: 'social', typeLabel: '人文社會組', emoji: '💰',
+                pain: '「長壽風險」爆發，許多長輩面臨存款見底、活得比錢還久的恐懼。晚年龐大的醫療與長照費用，更經常導致家庭陷入貧窮。',
+                jobs: [
+                    {
+                        title: '百歲人生動態理財守護者',
+                        desc: '傳統的 65 歲退休觀念已死。你需要為客戶規劃一份長達 40 年、能抵抗通膨且應付突發醫療的動態現金流計畫。',
+                        skills: '紮實的【理財規劃】與【總體經濟學】。同時，強烈建議修習【老年心理學】，因為長輩對金錢的焦慮往往來自不安全感。'
+                    },
+                    {
+                        title: '防失智財產信託規劃師',
+                        desc: '在長輩認知能力正常時，協助設計財產信託專戶，專款專用於未來的長照機構費用，防止財產被詐騙或子女挪用。',
+                        skills: '精通【信託實務】與【稅務法規】。這份工作極度需要【職業道德】與【值得信賴的特質】，你將是長輩晚年最倚重的財務保鑣。'
+                    },
+                    {
+                        title: '長照永續資源精算師',
+                        desc: '結合基因數據與生活習慣，開發能支撐國家長照系統運作、且民眾負擔得起的創新保險與金融模型。',
+                        skills: '專攻【精算數學】與【大數據分析 (如 R, Python)】。要有能力從枯燥的龐大數字中，推演出影響社會政策的【宏觀策略思維】。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>確保晚年安穩的財務守護網：</strong> 設計創新安全金融機制，幫助長者規劃穩定現金流免除焦慮。',
+                    '<strong>支持長照系統的永續金融：</strong> 開發能支撐社區醫療資源永續運作的創新保險與金融模型。'
+                ]
+            },
+            {
+                id: 'literature', name: '文史哲學群', category: 'social', typeLabel: '人文社會組', emoji: '📚',
+                pain: '在極端長壽社會中，許多長者面臨深刻的「意義危機」——當你活到 100 歲，人生目標是什麼？大量庶民記憶也隨著凋零而消失。',
+                jobs: [
+                    {
+                        title: '數位生命記憶策展人',
+                        desc: '這不是寫無聊的傳記！結合長輩的老照片、聲音與故事，利用 AR/VR 技術製作成充滿沉浸感的數位家族紀念館。',
+                        skills: '以【文學敘事力】為核心，跨域學習【數位多媒體編輯 (如剪輯、基本AR建模)】。你需要有把平凡故事說得動人的【劇本編寫能力】。'
+                    },
+                    {
+                        title: '晚年心靈安頓哲學顧問',
+                        desc: '不談宗教，而是透過蘇格拉底式的哲學對話，在社區或安寧病房陪伴長輩探討生命意義，優雅地面對死亡焦慮。',
+                        skills: '深讀【存在主義哲學】與【生命教育】。大學期間多練習【對話引導與提問技巧】，學會「不給標準答案，但給予深刻陪伴」。'
+                    },
+                    {
+                        title: '家族口述歷史記錄者',
+                        desc: '搶救即將消逝的記憶！深入城鄉，採訪百歲人瑞，將台灣的庶民歷史、傳統技藝與家族遷徙史完整建檔保存。',
+                        skills: '掌握【史學方法論】與【田野調查技巧】。必須擁有極大的【耐心與親和力】，能讓陌生的阿公阿嬤對你卸下心防，侃侃而談。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>保留生命刻痕的記憶傳承：</strong> 將長輩一生的智慧與故事轉化為數位傳記，讓生命深具意義。',
+                    '<strong>安頓身心的生死哲學陪伴：</strong> 透過哲學對話協助長者面對衰老與死亡的恐懼，找到內心平靜。'
+                ]
+            },
+            {
+                id: 'language', name: '外語學群', category: 'social', typeLabel: '人文社會組', emoji: '🗣️',
+                pain: '台灣大量依賴跨國照護移工，導致長者與照顧者間常因語言與文化差異產生誤解，甚至影響到照護品質與雙方心理健康。',
+                jobs: [
+                    {
+                        title: '跨國照護文化溝通師',
+                        desc: '擔任東南亞籍移工與台灣雇主（高齡家庭）間的文化翻譯，化解因生活習慣不同造成的衝突，提供雙向培訓。',
+                        skills: '主修【外國語文 (強烈建議東南亞語系)】。必須選修【跨文化溝通】與【社會學】，培養不帶偏見的【文化包容力與協調談判力】。'
+                    },
+                    {
+                        title: '跨語言醫療口譯導陪員',
+                        desc: '在醫院場域，協助不熟中文的外籍長者或移工照顧者，精準翻譯艱澀的醫療術語與醫囑，確保醫療安全。',
+                        skills: '除了極高的【雙語轉換能力】，必須額外進修【專業醫療名詞】。這需要極高的【抗壓性】與【臨場反應】，因為翻譯錯誤可能攸關性命。'
+                    },
+                    {
+                        title: '銀髮無國界交流引導員',
+                        desc: '為有閒有錢、但害怕語言不通的健康高齡者，設計專屬的跨國深度文化交流旅行（如：日本阿嬤與台灣阿嬤的廚藝交流）。',
+                        skills: '精通【多國語言】是基本，更要具備【國際禮儀】與【活動策展企劃力】。你要像個充滿熱情的領隊，帶給長輩安全感與樂趣。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>消弭隔閡的文化與語言橋樑：</strong> 提供跨國移工與台灣雇主的文化理解訓練，讓照護充滿尊重。',
+                    '<strong>拓展晚年視野的跨國連結：</strong> 設計無障礙跨國文化交流，讓長者在晚年依然能結交世界朋友。'
+                ]
+            },
+            {
+                id: 'media', name: '大眾傳播學群', category: 'social', typeLabel: '人文社會組', emoji: '📡',
+                pain: '媒體時常充斥對老人的刻板印象。長輩也容易在封閉的資訊同溫層中被假新聞或錯誤的健康謠言誤導，造成世代嚴重撕裂。',
+                jobs: [
+                    {
+                        title: '銀髮族媒體識讀轉譯者',
+                        desc: '擔任「謠言終結者」。將枯燥的防詐騙宣導、正確醫療知識，轉化為符合長輩審美（如長輩圖、短影音）的病毒式內容。',
+                        skills: '必備【資訊設計 (Infographics)】與【社群媒體行銷】能力。要懂得放下年輕人的文青包袱，培養【精準抓取長輩痛點的文案力】。'
+                    },
+                    {
+                        title: '跨世代共鳴內容製作人',
+                        desc: '打破「年輕人看YT、老人看電視」的壁壘，製作出能讓祖孫坐在客廳一起看、一起笑、產生共同話題的優質影視綜藝。',
+                        skills: '掌握【影視企劃與製作流程】。多涉獵【大眾心理學】與【社會趨勢分析】，找出不同世代之間能產生共鳴的最大交集點。'
+                    },
+                    {
+                        title: '高齡生命故事紀錄片導演',
+                        desc: '發掘社會中充滿活力的「酷老人」（如80歲電競選手、90歲衝浪客），用鏡頭翻轉社會對「老等於衰弱」的刻板印象。',
+                        skills: '精進【攝影美學】、【剪輯技術】與【紀錄片導演手法】。最重要的軟實力是【深度訪談技巧】，能引導受訪者展現最真實的魅力。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>翻轉刻板印象的媒體賦權：</strong> 培育高齡內容創作者，展現幽默與活力，重新定義「老」的樣貌。',
+                    '<strong>守護資訊安全的溫暖轉譯：</strong> 將生硬防詐騙知識轉化為符合長輩閱讀習慣、易傳播的圖文。'
+                ]
+            },
+            {
+                id: 'education', name: '教育學群', category: 'social', typeLabel: '人文社會組', emoji: '🎓',
+                pain: '當百歲人生來到，一生中可能面臨多次產業變遷。然而現有教育體系多只服務年輕人，缺乏幫助中高齡者適應新社會的完善機制。',
+                jobs: [
+                    {
+                        title: '第三人生設計引導師',
+                        desc: '為 60 歲以上離開職場的成人，規劃專屬的「人生下半場」學習藍圖，協助他們無壓力地探索新興趣或第二專長。',
+                        skills: '捨棄兒少教育思維，專攻【成人教育 (Andragogy)】與【生涯諮商】。大學時可多參與高齡社區大學服務，了解長者學習的障礙與動機。'
+                    },
+                    {
+                        title: '大腦活化互動教具研發師',
+                        desc: '結合教育心理學與腦神經科學，開發能有效延緩失智、刺激大腦神經元重塑的實體桌遊或數位學習 APP。',
+                        skills: '結合【教育心理學】與【遊戲化設計 (Gamification)】。建議跨域學習一點【UI設計】或【工業設計】，讓教具既好玩又容易操作。'
+                    },
+                    {
+                        title: '青銀共學課程策劃師',
+                        desc: '設計「任務導向」的創新課程（例如：社區老屋改造計畫），讓大學生與銀髮族組成團隊，在解決問題中互相學習。',
+                        skills: '精通【課程設計】與【專案導向學習 (PBL)】。必須具備卓越的【團體動力學 (Group Dynamics) 帶領技巧】，化解世代間的溝通摩擦。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>點燃生命第二曲線的終身學習：</strong> 發展專門針對成人的第三人生大學，讓長輩持續獲得成就感。',
+                    '<strong>促進世代交流的青銀共學：</strong> 設計年輕人與長者共同解決問題的課程，在互相學習中化解隔閡。'
+                ]
+            },
+
+            // --- 藝術與休閒 ---
+            {
+                id: 'art', name: '藝術學群', category: 'art', typeLabel: '藝術與休閒', emoji: '🎨',
+                pain: '許多長者因疾病逐漸失去言語表達能力，內心情感無法宣洩，導致嚴重抑鬱。加上感官退化，難以像過去一樣感受世界的美好。',
+                jobs: [
+                    {
+                        title: '失智症多感官藝術治療師',
+                        desc: '運用繪畫、陶藝或音樂，為無法用語言溝通的失智長者建立情緒出口，透過藝術創作喚醒他們深層的快樂記憶。',
+                        skills: '扎實的【藝術/音樂創作底子】是必備，更需修習【變態心理學】與【藝術治療理論】。這是一份極需【耐心與極度包容】的專業。'
+                    },
+                    {
+                        title: '無障礙沉浸藝術體驗設計師',
+                        desc: '打破「請勿觸摸」的規定！結合觸覺（立體雕塑）、嗅覺與震動回饋，打造讓視力或聽力退化的長輩也能震撼的藝術展。',
+                        skills: '跨域結合【空間裝置藝術】與【多媒體互動科技 (如 Arduino 感測)】。需要打破傳統框架的【創新顛覆思維】。'
+                    },
+                    {
+                        title: '長者生命故事劇場編導',
+                        desc: '帶領長照機構的阿公阿嬤，將他們年輕時的戀愛或打拼故事改編成舞台劇，甚至讓長輩親自登台演出，重獲掌聲與自信。',
+                        skills: '精通【劇場編導】與【戲劇治療基礎】。需要具備【強大的群眾魅力與幽默感】，能哄著害羞的長輩願意站上舞台展現自我。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>喚醒靈魂深處的藝術治療：</strong> 幫助無法言語的失智長者找回表達管道，喚醒深層記憶與情緒出口。',
+                    '<strong>跨越感官限制的沉浸美學：</strong> 設計具備觸覺或香氣的無障礙展演，讓視聽退化者也能享受藝術。'
+                ]
+            },
+            {
+                id: 'sport', name: '遊憩運動學群', category: 'art', typeLabel: '藝術與休閒', emoji: '🏃',
+                pain: '多數長者受限於體力衰退或慢性病，被迫放棄曾經熱愛的戶外活動與旅遊；缺乏社交與運動刺激，加速了身體與大腦的退化。',
+                jobs: [
+                    {
+                        title: '抗肌少症精準運動處方師',
+                        desc: '看懂醫生的診斷報告，結合科技監測，為長輩開立專屬且安全的阻力訓練與防跌運動計畫，讓運動變成好玩的遊戲。',
+                        skills: '深耕【運動生理學】與【高齡體適能指導】。大學時建議多考取【專業國際證照】，並培養【陽光般能感染他人的熱情與鼓舞力】。'
+                    },
+                    {
+                        title: '無障礙圓夢旅程規劃師',
+                        desc: '克服一切交通與住宿障礙，為坐輪椅甚至需要醫療照護的長輩，客製化一趟重溫舊地或挑戰自我的終極圓夢旅行。',
+                        skills: '精通【旅遊規劃】與【無障礙法規】。這份工作充滿突發狀況，你必須擁有【頂級的危機處理能力】與必備的【高級急救證照】。'
+                    },
+                    {
+                        title: '虛擬實境 (VR) 高齡領隊',
+                        desc: '推著裝載 VR 設備的推車進入安養院，帶領臥床無法外出的長者「神遊」世界奇景，並提供生動溫暖的語音導覽。',
+                        skills: '熟悉【VR軟硬體操作】。核心能力在於【說故事的導覽解說技巧】與【臨場互動反應】，能把虛擬的畫面說得栩栩如生、身歷其境。'
+                    }
+                ],
+                opportunities: [
+                    '<strong>找回活力的精準樂齡運動：</strong> 量身打造增肌防跌、甚至結合趣味遊戲的室內外運動計畫。',
+                    '<strong>實現未竟之夢的無障礙旅遊：</strong> 協助長輩克服身體限制，重溫舊地或完成一生渴望的終極冒險。'
+                ]
+            }
+        ];
+
+        const container = document.getElementById('cards-container');
+        const modal = document.getElementById('modal');
+        const modalContent = document.getElementById('modal-content');
+        let currentGroupData = null;
+
+        // Render Cards
+        function renderCards(filter = 'all') {
+            container.innerHTML = '';
+            
+            const filteredData = filter === 'all' 
+                ? groupsData 
+                : groupsData.filter(item => item.category === filter);
+
+            filteredData.forEach((group, index) => {
+                let borderHover = group.category === 'nature' ? 'hover:border-cyan-400' : 
+                                  group.category === 'social' ? 'hover:border-purple-400' : 'hover:border-pink-400';
+                
+                const cardHtml = `
+                    <div onclick="openModal('${group.id}')" 
+                         class="glass-card rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 transform hover:-translate-y-2 hover:bg-slate-800 ${borderHover} group"
+                         style="animation: fadeUp 0.5s ease forwards; animation-delay: ${index * 0.05}s; opacity: 0;">
+                        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">${group.emoji}</div>
+                        <h3 class="font-bold text-lg text-slate-200 group-hover:text-white transition-colors">${group.name}</h3>
+                        <span class="text-xs mt-2 px-2 py-1 rounded-full bg-slate-700/50 text-slate-400">${group.typeLabel}</span>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fadeUp {
+                0% { opacity: 0; transform: translateY(20px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        function filterCards(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if(btn.dataset.filter === category) {
+                    btn.classList.replace('bg-slate-800', 'bg-indigo-600');
+                    btn.classList.replace('text-slate-300', 'text-white');
+                    btn.classList.add('shadow-[0_0_15px_rgba(79,70,229,0.5)]');
+                    btn.classList.replace('border-slate-600', 'border-indigo-400');
+                } else {
+                    btn.classList.replace('bg-indigo-600', 'bg-slate-800');
+                    btn.classList.replace('text-white', 'text-slate-300');
+                    btn.classList.remove('shadow-[0_0_15px_rgba(79,70,229,0.5)]');
+                    btn.classList.replace('border-indigo-400', 'border-slate-600');
+                }
+            });
+            renderCards(category);
+        }
+
+        function openModal(id) {
+            currentGroupData = groupsData.find(g => g.id === id);
+            if (!currentGroupData) return;
+
+            // Header Info
+            // Emoji is fixed to 🧭 in HTML, but we can override it with the group's emoji if you prefer.
+            // Let's keep the group emoji for visual distinction!
+            document.getElementById('modal-emoji').innerText = currentGroupData.emoji; 
+            document.getElementById('modal-type').innerText = currentGroupData.typeLabel;
+            document.getElementById('modal-title').innerText = currentGroupData.name;
+            document.getElementById('modal-pain').innerText = currentGroupData.pain;
+            
+            // Render Job Tags
+            const jobsContainer = document.getElementById('modal-jobs');
+            jobsContainer.innerHTML = currentGroupData.jobs.map((job, idx) => `
+                <button onclick="showJobDetail(${idx}, this)" 
+                        class="job-tag px-4 py-2 bg-slate-800 border border-amber-500/30 text-amber-300 hover:bg-slate-700 rounded-full text-sm font-bold cursor-pointer">
+                    ${job.title}
+                </button>
+            `).join('');
+
+            // Hide detail card initially
+            document.getElementById('job-detail-card').classList.add('hidden');
+
+            // Render Opportunities
+            const oppHtml = currentGroupData.opportunities.map(opp => 
+                `<div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700 hover:border-emerald-500/30 transition-colors text-sm">${opp}</div>`
+            ).join('');
+            document.getElementById('modal-opp').innerHTML = oppHtml;
+
+            // Theme colors
+            const header = document.getElementById('modal-header');
+            header.className = `p-6 md:p-8 flex items-center gap-4 border-b border-white/5 relative shrink-0 ${
+                currentGroupData.category === 'nature' ? 'bg-gradient-to-r from-cyan-900/50 to-slate-900' :
+                currentGroupData.category === 'social' ? 'bg-gradient-to-r from-purple-900/50 to-slate-900' :
+                'bg-gradient-to-r from-pink-900/50 to-slate-900'
+            }`;
+            const typeLabel = document.getElementById('modal-type');
+            typeLabel.className = `text-sm font-bold tracking-widest mb-1 ${
+                currentGroupData.category === 'nature' ? 'text-cyan-400' :
+                currentGroupData.category === 'social' ? 'text-purple-400' : 'text-pink-400'
+            }`;
+
+            // Auto-click the first job to show details immediately
+            setTimeout(() => {
+                const firstJobBtn = jobsContainer.querySelector('button');
+                if(firstJobBtn) showJobDetail(0, firstJobBtn);
+            }, 100);
+
+            modal.classList.remove('hidden');
+            modalContent.classList.add('nav-modal-enter'); // Updated animation class name
+            document.body.style.overflow = 'hidden';
+            
+            // Reset scroll position
+            modalContent.querySelector('.overflow-y-auto').scrollTop = 0;
+        }
+
+        function showJobDetail(jobIndex, btnElement) {
+            if (!currentGroupData) return;
+            const job = currentGroupData.jobs[jobIndex];
+            
+            // Update Active State on Buttons
+            document.querySelectorAll('.job-tag').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // Populate Data
+            document.getElementById('job-detail-title').innerText = job.title;
+            document.getElementById('job-detail-desc').innerText = job.desc;
+            document.getElementById('job-detail-skills').innerHTML = job.skills.replace(/【(.*?)】/g, '<span class="text-emerald-300 font-bold bg-emerald-900/30 px-1 rounded">$&</span>');
+
+            // Show Card with animation
+            const card = document.getElementById('job-detail-card');
+            card.classList.remove('hidden');
+            
+            // Retrigger animation
+            card.classList.remove('job-detail-enter');
+            void card.offsetWidth; // trigger reflow
+            card.classList.add('job-detail-enter');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modalContent.classList.remove('nav-modal-enter');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Initialize
+        renderCards('all');
+    </script>
+</body>
+</html>
